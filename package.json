@@ -1,0 +1,20 @@
+{
+  "name": "subscription-billing",
+  "version": "1.0.0",
+  "description": "Multi-tenant subscription billing platform",
+  "private": true,
+  "scripts": {
+    "generate:types": "./scripts/generate-types.sh",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint frontend/src --ext .ts,.tsx"
+  },
+  "devDependencies": {
+    "@openapitools/openapi-generator-cli": "^2.13.5",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

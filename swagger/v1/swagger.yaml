@@ -1,0 +1,69 @@
+---
+openapi: 3.0.1
+info:
+  title: Subscription Billing API
+  version: v1
+  description: Multi-tenant subscription billing system
+  contact:
+    name: API Support
+    email: support@example.com
+servers:
+- url: http://localhost:3000
+  description: Development server
+paths:
+  "/sessions":
+    post:
+      summary: User Login
+      tags:
+      - Authentication
+      responses:
+        '200':
+          description: successful login
+    delete:
+      summary: User Logout
+      tags:
+      - Authentication
+      responses:
+        '200':
+          description: successful logout
+  "/plans":
+    get:
+      summary: List all plans
+      tags:
+      - Plans
+      responses:
+        '200':
+          description: plans retrieved
+  "/subscriptions":
+    get:
+      summary: List subscriptions
+      tags:
+      - Subscriptions
+      responses:
+        '200':
+          description: subscriptions retrieved
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+    Plan:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        price:
+          type: string
+    Subscription:
+      type: object
+      properties:
+        id:
+          type: integer
+        status:
+          type: string
